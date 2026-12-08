@@ -116,7 +116,10 @@ self.addEventListener("fetch", (event) => {
 
         if (networkResponse && networkResponse.ok) {
           const cache = await caches.open(CACHE_NAME);
-          cache.put("/index.html", networkResponse.clone());
+          const jaExiste = await cache.match("/index.html");
+          if (!jaExiste) {
+            cache.put("/index.html", networkResponse.clone());
+          }
           return networkResponse;
         }
 
