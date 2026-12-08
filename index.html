@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Protocolos Digitais</title>
+    <meta name="description" content="Este aplicativo é uma ferramenta de consulta rápida para profissionais de saúde, baseado em diretrizes institucionais e bases de dados de referência. Uso exclusivo profissional." />
+    <meta property="og:title" content="Protocolos Digitais" />
+    <meta property="og:description" content="Este aplicativo é uma ferramenta de consulta rápida para profissionais de saúde, baseado em diretrizes institucionais e bases de dados de referência. Uso exclusivo profissional." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/pwa-192x192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#00579D" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Protocolos Digitais" />
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+
+    <!-- Aviso de Atualização do PWA (exibido quando uma nova versão é instalada durante consulta ativa) -->
+    <aside
+      id="aviso-atualizacao"
+      role="status"
+      aria-live="polite"
+      hidden
+      class="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:bottom-6 sm:max-w-sm z-50 bg-white border border-blue-200 rounded-2xl p-4 text-slate-800"
+    >
+      <div class="flex flex-col gap-3">
+        <div>
+          <p class="text-xs font-extrabold uppercase tracking-wide text-[#00579D]">Nova versão disponível</p>
+          <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+            Uma atualização foi instalada. Você pode atualizar agora ou continuar sua consulta.
+          </p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button
+            id="atualizar-agora"
+            type="button"
+            class="flex-1 bg-[#00579D] hover:bg-[#004680] text-white font-bold text-xs px-4 py-2.5 rounded-xl transition-colors cursor-pointer"
+          >
+            Atualizar agora
+          </button>
+          <button
+            id="atualizar-depois"
+            type="button"
+            class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-xl transition-colors cursor-pointer"
+          >
+            Depois
+          </button>
+        </div>
+      </div>
+    </aside>
+  </body>
+</html>
