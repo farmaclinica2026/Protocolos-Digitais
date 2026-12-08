@@ -1,9 +1,9 @@
 // service-worker.js — mantido sincronizado com sw.js para transição transparente de instalações antigas.
-const VERSAO = "v1";
+const VERSAO = "v2";
 const BUILD_HASH = "dev";
 const PREFIXO_CACHE = "protocolos-digitais-";
 const CACHE_NAME = `${PREFIXO_CACHE}${VERSAO}-${BUILD_HASH}`;
-const FONT_CACHE_NAME = "protocolos-digitais-fonts-v1";
+const FONT_CACHE_NAME = "protocolos-digitais-fonts-v2";
 const BUILD_ASSETS = [];
 
 const ARQUIVOS_DO_APP = [
@@ -42,12 +42,10 @@ self.addEventListener("message", (event) => {
 self.addEventListener("activate", (event) => {
   event.waitUntil((async () => {
     const nomes = await caches.keys();
+    // Remove todos os caches antigos (preservando apenas o cache da versão atual e o de fontes).
     await Promise.all(
       nomes
-        .filter((nome) =>
-          (nome.startsWith(PREFIXO_CACHE) && nome !== CACHE_NAME && nome !== FONT_CACHE_NAME) ||
-          nome.startsWith("meu-app-")
-        )
+        .filter((nome) => nome !== CACHE_NAME && nome !== FONT_CACHE_NAME)
         .map((nome) => caches.delete(nome))
     );
     await self.clients.claim();

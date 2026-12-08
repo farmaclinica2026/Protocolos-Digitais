@@ -58,11 +58,11 @@
         updateViaCache: "none"
       });
 
-      // Remove registro legado (/service-worker.js) caso exista de versões anteriores
+      // Remove registros legados de Service Workers anteriores ao /sw.js
       try {
         const registros = await navigator.serviceWorker.getRegistrations();
         for (const reg of registros) {
-          if (reg !== registro && reg.active?.scriptURL?.endsWith("/service-worker.js")) {
+          if (reg !== registro) {
             await reg.unregister();
           }
         }

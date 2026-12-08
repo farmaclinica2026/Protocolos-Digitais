@@ -1,9 +1,9 @@
 // sw.js — garante funcionamento completo no modo off-line e atualizações seguras.
-const VERSAO = "v1"; // NOVA PUBLICAÇÃO: mude para v2, v3, v4...
+const VERSAO = "v2"; // NOVA PUBLICAÇÃO: mude para v3, v4, v5...
 const BUILD_HASH = "dev"; // preenchido automaticamente no build de produção
 const PREFIXO_CACHE = "protocolos-digitais-";
 const CACHE_NAME = `${PREFIXO_CACHE}${VERSAO}-${BUILD_HASH}`;
-const FONT_CACHE_NAME = "protocolos-digitais-fonts-v1";
+const FONT_CACHE_NAME = "protocolos-digitais-fonts-v2";
 const BUILD_ASSETS = []; // preenchido automaticamente no build de produção
 
 // Arquivos locais essenciais para funcionar off-line desde o primeiro acesso.
@@ -48,13 +48,10 @@ self.addEventListener("activate", (event) => {
   event.waitUntil((async () => {
     const nomes = await caches.keys();
 
-    // Remove caches antigos deste projeto (preservando o cache atual e o cache de fontes).
+    // Remove todos os caches antigos (preservando apenas o cache da versão atual e o de fontes).
     await Promise.all(
       nomes
-        .filter((nome) =>
-          (nome.startsWith(PREFIXO_CACHE) && nome !== CACHE_NAME && nome !== FONT_CACHE_NAME) ||
-          nome.startsWith("meu-app-")
-        )
+        .filter((nome) => nome !== CACHE_NAME && nome !== FONT_CACHE_NAME)
         .map((nome) => caches.delete(nome))
     );
 
