@@ -13,7 +13,7 @@ const App: React.FC = () => {
   const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
   const [consentAccepted, setConsentAccepted] = useState<boolean>(() => {
     try {
-      return localStorage.getItem('iscal_consent_accepted') === 'true';
+      return localStorage.getItem('protocolos_consent_accepted') === 'true';
     } catch {
       return false;
     }
@@ -171,7 +171,7 @@ const App: React.FC = () => {
           <ConsentModal 
             onAccept={() => {
               try {
-                localStorage.setItem('iscal_consent_accepted', 'true');
+                localStorage.setItem('protocolos_consent_accepted', 'true');
               } catch {}
               setConsentAccepted(true);
             }} 

@@ -18,10 +18,10 @@ function generateUUID(): string {
 
 function getOrCreateAnonymousId(): string {
   try {
-    let anonymousId = localStorage.getItem('iscal_anonymous_id');
+    let anonymousId = localStorage.getItem('protocolos_anonymous_id');
     if (!anonymousId) {
       anonymousId = generateUUID();
-      localStorage.setItem('iscal_anonymous_id', anonymousId);
+      localStorage.setItem('protocolos_anonymous_id', anonymousId);
     }
     return anonymousId;
   } catch {
@@ -31,10 +31,10 @@ function getOrCreateAnonymousId(): string {
 
 function getOrCreateSessionId(): string {
   try {
-    let sessionId = sessionStorage.getItem('iscal_session_id');
+    let sessionId = sessionStorage.getItem('protocolos_session_id');
     if (!sessionId) {
       sessionId = generateUUID();
-      sessionStorage.setItem('iscal_session_id', sessionId);
+      sessionStorage.setItem('protocolos_session_id', sessionId);
     }
     return sessionId;
   } catch {

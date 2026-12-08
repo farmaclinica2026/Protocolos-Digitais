@@ -58,9 +58,6 @@ const ProphylaxisSection: React.FC<ProphylaxisSectionProps> = ({ onBack }) => {
                <span className="text-[9px] text-gray-400 font-bold uppercase tracking-tight leading-tight">
                  NORMA TÉCNICA - SPCIH-015
                </span>
-               <span className="text-[8px] text-gray-400 font-medium uppercase tracking-tight leading-tight mt-0.5">
-                 Antibioticoprofilaxia ISCAL
-               </span>
                <div className="flex items-center gap-2 mt-1">
                  <span className="text-[7px] text-gray-300 font-bold uppercase tracking-widest bg-gray-50 px-1 rounded">
                    Versão 06
