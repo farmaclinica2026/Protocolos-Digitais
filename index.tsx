@@ -15,4 +15,4 @@ root.render(
   </React.StrictMode>
 );
 
-// VitePWA handles service worker registration automatically
+// Registro do Service Worker gerenciado via /app.js para atualização segura

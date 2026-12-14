@@ -43,7 +43,7 @@ const ProtocolCard: React.FC<ProtocolCardProps> = ({ protocol }) => {
         {!isNoAntibiotic && (
           <>
             <div className="flex items-start p-1">
-              <Syringe className="h-5 w-5 mr-2.1 mt-0.5 text-emerald-600" />
+              <Syringe className="h-5 w-5 mr-2.5 mt-0.5 text-emerald-600 flex-shrink-0" />
               <div>
                 <span className="block text-xs text-gray-500 uppercase font-semibold">Dose Indução</span>
                 <span className="text-sm text-gray-900 font-medium">{protocol.inductionDose}</span>
@@ -51,7 +51,7 @@ const ProtocolCard: React.FC<ProtocolCardProps> = ({ protocol }) => {
             </div>
 
             <div className="flex items-start p-1">
-              <Activity className="h-5 w-5 mr-2.1 mt-0.5 text-amber-600" />
+              <Activity className="h-5 w-5 mr-2.5 mt-0.5 text-amber-600 flex-shrink-0" />
               <div>
                 <span className="block text-xs text-gray-500 uppercase font-semibold">Intra-op</span>
                 <span className="text-sm text-gray-900 font-medium">{protocol.intraOp}</span>

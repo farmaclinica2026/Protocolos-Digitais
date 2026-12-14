@@ -26,8 +26,9 @@ const CategoryFilter: React.FC<CategoryFilterProps> = ({ categories, selectedCat
   useEffect(() => {
     return () => {
       if (audioCtxRef.current && audioCtxRef.current.state !== 'closed') {
-        audioCtxRef.current.close();
+        audioCtxRef.current.close().catch(() => {});
       }
+      audioCtxRef.current = null;
     };
   }, []);
   
@@ -40,7 +41,7 @@ const CategoryFilter: React.FC<CategoryFilterProps> = ({ categories, selectedCat
       // Navegadores suspendem contextos criados sem interação do usuário. 
       // Retomamos se necessário.
       if (ctx.state === 'suspended') {
-        ctx.resume();
+        ctx.resume().catch(() => {});
       }
 
       const osc = ctx.createOscillator();

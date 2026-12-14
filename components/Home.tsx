@@ -3,6 +3,7 @@ import React, { useState, useEffect } from 'react';
 import { motion } from 'motion/react';
 import { ShieldAlert, Activity, Info, Download, Share, X } from 'lucide-react';
 import { AppView } from '../types';
+import { getAppLogoSrc, isIOSDevice } from '../platform';
 
 interface HomeProps { 
   onNavigate: (view: AppView) => void;
@@ -14,16 +15,13 @@ interface HomeProps {
 const Home: React.FC<HomeProps> = ({ onNavigate, canInstall, onInstall, onShowConsent }) => {
   const [isIOSNotInstalled, setIsIOSNotInstalled] = useState(false);
   const [showIOSGuide, setShowIOSGuide] = useState(false);
+  const [logoSrc] = useState<string>(() => getAppLogoSrc());
 
   useEffect(() => {
     const isStandalone =
       window.matchMedia('(display-mode: standalone)').matches ||
       (window.navigator as Navigator & { standalone?: boolean }).standalone === true;
-    const ua = window.navigator.userAgent.toLowerCase();
-    const isIOS =
-      /iphone|ipad|ipod/.test(ua) ||
-      (ua.includes('macintosh') && navigator.maxTouchPoints > 1);
-    setIsIOSNotInstalled(isIOS && !isStandalone);
+    setIsIOSNotInstalled(isIOSDevice() && !isStandalone);
   }, []);
 
   return (
@@ -50,7 +48,7 @@ const Home: React.FC<HomeProps> = ({ onNavigate, canInstall, onInstall, onShowCo
             className="inline-block bg-white p-2 rounded-2xl mb-4 shadow-xl"
           >
             <img 
-              src="/pwa-192x192.svg" 
+              src={logoSrc} 
               alt="Logo Protocolos Digitais" 
               className="w-16 h-16 object-contain"
               referrerPolicy="no-referrer"

@@ -8,8 +8,17 @@ import ProphylaxisSection from './components/ProphylaxisSection';
 import RenalAdjustmentSection from './components/RenalAdjustmentSection';
 import ConsentModal from './components/ConsentModal';
 
+const getInitialViewFromHash = (): AppView => {
+  if (typeof window === 'undefined') return 'home';
+  const hash = window.location.hash.replace('#', '');
+  if (hash === 'prophylaxis' || hash === 'renal' || hash === 'home') {
+    return hash;
+  }
+  return 'home';
+};
+
 const App: React.FC = () => {
-  const [view, setView] = useState<AppView>('home');
+  const [view, setView] = useState<AppView>(() => getInitialViewFromHash());
   const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
   const [consentAccepted, setConsentAccepted] = useState<boolean>(() => {
     try {
@@ -84,15 +93,20 @@ const App: React.FC = () => {
       if (event.state && event.state.view) {
         setView(event.state.view);
       } else {
-        setView('home');
+        setView(getInitialViewFromHash());
       }
     };
 
     window.addEventListener('popstate', handlePopState);
     
-    // Initialize history state if it's the first load
+    // Initialize history state if it's the first load while preserving hash routes
     if (!window.history.state) {
-      window.history.replaceState({ view: 'home' }, '');
+      const initialView = getInitialViewFromHash();
+      window.history.replaceState(
+        { view: initialView },
+        '',
+        initialView === 'home' ? window.location.pathname + window.location.search : `#${initialView}`
+      );
     } else if (window.history.state.view) {
       setView(window.history.state.view);
     }

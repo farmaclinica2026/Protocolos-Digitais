@@ -1,9 +1,9 @@
 // service-worker.js — mantido sincronizado com sw.js para transição transparente de instalações antigas.
-const VERSAO = "v2";
+const VERSAO = "v4";
 const BUILD_HASH = "dev";
 const PREFIXO_CACHE = "protocolos-digitais-";
 const CACHE_NAME = `${PREFIXO_CACHE}${VERSAO}-${BUILD_HASH}`;
-const FONT_CACHE_NAME = "protocolos-digitais-fonts-v2";
+const FONT_CACHE_NAME = "protocolos-digitais-fonts-v4";
 const BUILD_ASSETS = [];
 
 const ARQUIVOS_DO_APP = [
@@ -13,12 +13,18 @@ const ARQUIVOS_DO_APP = [
   "/style.css",
   "/manifest.webmanifest",
   "/favicon.svg",
+  "/favicon-natal.svg",
   "/apple-touch-icon.png",
   "/pwa-192x192.png",
   "/pwa-512x512.png",
   "/pwa-maskable-512x512.png",
   "/pwa-192x192.svg",
-  "/pwa-512x512.svg"
+  "/pwa-512x512.svg",
+  "/pwa-natal-192x192.png",
+  "/pwa-natal-512x512.png",
+  "/pwa-natal-maskable-512x512.png",
+  "/pwa-natal-192x192.svg",
+  "/pwa-natal-512x512.svg"
 ];
 
 const TODOS_ARQUIVOS = Array.from(new Set([...ARQUIVOS_DO_APP, ...BUILD_ASSETS]));

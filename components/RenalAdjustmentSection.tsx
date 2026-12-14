@@ -1,7 +1,8 @@
 
 import React, { useState, useMemo } from 'react';
-import { Search, Info, AlertTriangle, Home, Activity, Calculator, Eraser, Filter, X } from 'lucide-react';
+import { Search, Info, AlertTriangle, Home, Calculator, Eraser, Filter, X } from 'lucide-react';
 import { renalDoses } from '../renalData';
+import { getAppLogoSrc } from '../platform';
 
 interface RenalAdjustmentSectionProps {
   onBack: () => void;
@@ -106,7 +107,7 @@ const DoseItem = ({ label, value, isHighlighted, weight }: { label: string, valu
           {calculatedDoses.map((d, idx) => (
             <div key={idx} className="flex items-center gap-2">
               <span className="text-[10px] text-gray-400 font-medium">{d.original}:</span>
-              <span className="text-sm font-black text-green-600">{d.calculated}</span>
+              <span className="text-sm font-black text-green-600 tabular-nums">{d.calculated}</span>
             </div>
           ))}
         </div>
@@ -118,6 +119,7 @@ const DoseItem = ({ label, value, isHighlighted, weight }: { label: string, valu
 const RenalAdjustmentSection: React.FC<RenalAdjustmentSectionProps> = ({ onBack }) => {
   const [search, setSearch] = useState('');
   const [categoryFilter, setCategoryFilter] = useState('all');
+  const [logoSrc] = useState<string>(() => getAppLogoSrc());
   const [crcl, setCrcl] = useState<{
     egfrIndexed: number;
     egfrNonNormalized: number;
@@ -134,10 +136,11 @@ const RenalAdjustmentSection: React.FC<RenalAdjustmentSectionProps> = ({ onBack 
   const [showCalcInfo, setShowCalcInfo] = useState(false);
 
   const handleCalculateCrcl = () => {
-    const numAge = parseFloat(age);
-    const numCreatinine = parseFloat(creatinine);
-    const numHeight = parseFloat(height);
-    const numWeight = parseFloat(weight);
+    const parseDecimal = (val: string) => parseFloat(val.trim().replace(',', '.'));
+    const numAge = parseDecimal(age);
+    const numCreatinine = parseDecimal(creatinine);
+    const numHeight = parseDecimal(height);
+    const numWeight = parseDecimal(weight);
 
     if (isNaN(numAge) || isNaN(numCreatinine) || numAge <= 0 || numCreatinine <= 0) {
       setCalcError('Por favor, preencha Idade, Creatinina e Gênero corretamente.');
@@ -209,7 +212,7 @@ const RenalAdjustmentSection: React.FC<RenalAdjustmentSectionProps> = ({ onBack 
       <div className="flex items-center justify-between mb-8">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 bg-white rounded-xl flex items-center justify-center shadow-sm border border-green-100 p-1">
-            <img src="/pwa-192x192.svg" alt="Logo" className="w-full h-full object-contain" referrerPolicy="no-referrer" />
+            <img src={logoSrc} alt="Logo" className="w-full h-full object-contain" referrerPolicy="no-referrer" />
           </div>
           <div>
             <h2 className="text-sm font-bold text-green-700 uppercase leading-tight">Guia Rápido para ajuste de antimicrobianos</h2>
@@ -218,7 +221,7 @@ const RenalAdjustmentSection: React.FC<RenalAdjustmentSectionProps> = ({ onBack 
         </div>
         <button 
           onClick={onBack}
-          className="p-2.5 bg-green-50 text-green-600 hover:bg-green-100 rounded-full transition-colors flex items-center justify-center shadow-sm"
+          className="min-h-[44px] min-w-[44px] p-2.5 bg-green-50 text-green-600 hover:bg-green-100 rounded-full transition-colors flex items-center justify-center shadow-sm cursor-pointer"
           aria-label="Voltar para a página inicial"
         >
           <Home className="w-5 h-5" />
@@ -298,25 +301,25 @@ const RenalAdjustmentSection: React.FC<RenalAdjustmentSectionProps> = ({ onBack 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="bg-white p-4 rounded-lg border border-green-200 ring-2 ring-green-500 ring-offset-2 col-span-1 sm:col-span-2 shadow-sm text-center">
               <p className="text-[10px] sm:text-[11px] font-bold text-green-700 uppercase mb-1 leading-tight">eGFR normalizado para um BSA de 1,73 m²</p>
-              <p className="text-2xl sm:text-3xl font-black">{crcl.egfrIndexed} <span className="text-xs sm:text-sm font-normal">mL/min/1.73m²</span></p>
+              <p className="text-2xl sm:text-3xl font-black tabular-nums">{crcl.egfrIndexed} <span className="text-xs sm:text-sm font-normal">mL/min/1.73m²</span></p>
             </div>
             
             <div className="bg-white/30 p-2 rounded-lg border border-green-100/50">
               <p className="text-[9px] font-bold text-green-600/70 uppercase mb-0.5 leading-tight">eGFR sem normalização (BSA 1.73)</p>
-              <p className="text-base font-bold text-green-800">{crcl.egfrNonNormalized} <span className="text-[10px] font-normal">mL/min</span></p>
+              <p className="text-base font-bold text-green-800 tabular-nums">{crcl.egfrNonNormalized} <span className="text-[10px] font-normal">mL/min</span></p>
             </div>
             
             {crcl.bsa !== null && (
               <div className="bg-white/30 p-2 rounded-lg border border-green-100/50">
                 <p className="text-[9px] font-bold text-green-600/70 uppercase mb-0.5 leading-tight">BSA (Du Bois)</p>
-                <p className="text-base font-bold text-green-800">{crcl.bsa} <span className="text-[10px] font-normal">m²</span></p>
+                <p className="text-base font-bold text-green-800 tabular-nums">{crcl.bsa} <span className="text-[10px] font-normal">m²</span></p>
               </div>
             )}
             
             {crcl.egfrPatientBSA !== null && (
               <div className="bg-white/30 p-2 rounded-lg border border-green-100/50 sm:col-span-2">
                 <p className="text-[9px] font-bold text-green-600/70 uppercase mb-0.5 leading-tight">eGFR para este BSA</p>
-                <p className="text-base font-bold text-green-800">{crcl.egfrPatientBSA} <span className="text-[10px] font-normal">mL/min</span></p>
+                <p className="text-base font-bold text-green-800 tabular-nums">{crcl.egfrPatientBSA} <span className="text-[10px] font-normal">mL/min</span></p>
               </div>
             )}
           </div>
@@ -436,7 +439,7 @@ const RenalAdjustmentSection: React.FC<RenalAdjustmentSectionProps> = ({ onBack 
             { term: 'ICS', desc: 'Infecção de Corrente Sanguínea' },
             { term: 'IMC', desc: 'Índice de Massa Corpórea' },
             { term: 'IM', desc: 'Intramuscular' },
-            { term: 'IC/EV', desc: 'Intravenoso/Endovenoso' },
+            { term: 'IV/EV', desc: 'Intravenoso/Endovenoso' },
             { term: 'MIC', desc: 'Concentração Inibitória Mínima' },
             { term: 'N/A', desc: 'Não se Aplica' },
             { term: 'PAV', desc: 'Pneumonia Associada a Ventilação Mecânica' },
@@ -444,7 +447,7 @@ const RenalAdjustmentSection: React.FC<RenalAdjustmentSectionProps> = ({ onBack 
             { term: 'PCI', desc: 'Peso Corporal Ideal' },
             { term: 'PCT', desc: 'Peso Corporal Total' },
             { term: 'SNC', desc: 'Sistema Nervoso Central' },
-            { term: 'UI', desc: 'Unidade Internacionais' },
+            { term: 'UI', desc: 'Unidades Internacionais' },
           ].map((item) => (
             <div key={item.term} className="flex flex-col">
               <span className="text-[10px] font-black text-slate-700 leading-tight">{item.term}</span>

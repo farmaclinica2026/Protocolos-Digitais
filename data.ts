@@ -252,7 +252,7 @@ export const protocols: Protocol[] = [
   {
     id: 'gastro-13',
     category: 'Gastrointestinal',
-    procedure: 'CPRE sem sinais de infecção (Colangiopancreotografia retrógrada endoscópica)',
+    procedure: 'CPRE sem sinais de infecção (Colangiopancreatografia retrógrada endoscópica)',
     antibiotic: 'Cefazolina',
     inductionDose: '2g',
     intraOp: '-',
@@ -333,7 +333,7 @@ export const protocols: Protocol[] = [
     id: 'gastro-21',
     category: 'Gastrointestinal',
     procedure: 'Abscesso perirretal ou perianal',
-    antibiotic: 'Amoxicilina + Clavulonato',
+    antibiotic: 'Amoxicilina + Clavulanato',
     inductionDose: '875/125mg',
     intraOp: '-',
     duration: '5 dias',
@@ -404,7 +404,7 @@ export const protocols: Protocol[] = [
   {
     id: 'neuro-6',
     category: 'Neurológica',
-    procedure: 'Fístula liquórica* e pneumoencéfalo Pós-trauma.\nObs.: eficácia não Estabelecida',
+    procedure: 'Fístula liquórica* e pneumoencéfalo Pós-trauma.\nObs.: eficácia não estabelecida',
     antibiotic: 'Cefuroxima',
     inductionDose: '1,5g',
     intraOp: '750mg 4/4h',
@@ -878,7 +878,7 @@ export const protocols: Protocol[] = [
   {
     id: 'oft-2',
     category: 'Oftalmológica',
-    procedure: 'Facectomia, facomulsificação, vitrectomia, introflexção, escleral, trabeculotomia, implante de tubo, correção de estrabismo, sutura de perfurantes, evisceração, enucleação, dacriocistoriostomia, glaucoma',
+    procedure: 'Facectomia, facoemulsificação, vitrectomia, introflexção, escleral, trabeculotomia, implante de tubo, correção de estrabismo, sutura de perfurantes, evisceração, enucleação, dacriocistorrinostomia, glaucoma',
     antibiotic: 'Não está indicado antibioticoterapia endovenosa\n\nPode utilizar moxifloxacino colírio 1 hora antes do início do procedimento',
     inductionDose: '-',
     intraOp: '-',

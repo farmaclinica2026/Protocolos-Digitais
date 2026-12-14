@@ -1,9 +1,9 @@
 // sw.js — garante funcionamento completo no modo off-line e atualizações seguras.
-const VERSAO = "v2"; // NOVA PUBLICAÇÃO: mude para v3, v4, v5...
+const VERSAO = "v4"; // NOVA PUBLICAÇÃO: mude para v5, v6...
 const BUILD_HASH = "dev"; // preenchido automaticamente no build de produção
 const PREFIXO_CACHE = "protocolos-digitais-";
 const CACHE_NAME = `${PREFIXO_CACHE}${VERSAO}-${BUILD_HASH}`;
-const FONT_CACHE_NAME = "protocolos-digitais-fonts-v2";
+const FONT_CACHE_NAME = "protocolos-digitais-fonts-v4";
 const BUILD_ASSETS = []; // preenchido automaticamente no build de produção
 
 // Arquivos locais essenciais para funcionar off-line desde o primeiro acesso.
@@ -14,12 +14,18 @@ const ARQUIVOS_DO_APP = [
   "/style.css",
   "/manifest.webmanifest",
   "/favicon.svg",
+  "/favicon-natal.svg",
   "/apple-touch-icon.png",
   "/pwa-192x192.png",
   "/pwa-512x512.png",
   "/pwa-maskable-512x512.png",
   "/pwa-192x192.svg",
-  "/pwa-512x512.svg"
+  "/pwa-512x512.svg",
+  "/pwa-natal-192x192.png",
+  "/pwa-natal-512x512.png",
+  "/pwa-natal-maskable-512x512.png",
+  "/pwa-natal-192x192.svg",
+  "/pwa-natal-512x512.svg"
 ];
 
 const TODOS_ARQUIVOS = Array.from(new Set([...ARQUIVOS_DO_APP, ...BUILD_ASSETS]));

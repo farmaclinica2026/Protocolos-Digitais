@@ -12,6 +12,20 @@
     <link rel="icon" type="image/png" sizes="192x192" href="/pwa-192x192.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
+    <script>
+      (function () {
+        var ua = (navigator.userAgent || "").toLowerCase();
+        var isIOS =
+          /iphone|ipad|ipod/.test(ua) ||
+          (ua.indexOf("macintosh") !== -1 && navigator.maxTouchPoints > 1);
+        if (!isIOS) {
+          var svgIcon = document.querySelector('link[rel="icon"][type="image/svg+xml"]');
+          if (svgIcon) svgIcon.setAttribute("href", "/favicon-natal.svg");
+          var pngIcon = document.querySelector('link[rel="icon"][type="image/png"]');
+          if (pngIcon) pngIcon.setAttribute("href", "/pwa-natal-192x192.png");
+        }
+      })();
+    </script>
     <meta name="theme-color" content="#00579D" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
