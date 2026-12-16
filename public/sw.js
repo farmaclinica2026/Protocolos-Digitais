@@ -1,9 +1,9 @@
 // sw.js — garante funcionamento completo no modo off-line e atualizações seguras.
-const VERSAO = "v4"; // NOVA PUBLICAÇÃO: mude para v5, v6...
+const VERSAO = "v5"; // NOVA PUBLICAÇÃO: mude para v6, v7...
 const BUILD_HASH = "dev"; // preenchido automaticamente no build de produção
 const PREFIXO_CACHE = "protocolos-digitais-";
 const CACHE_NAME = `${PREFIXO_CACHE}${VERSAO}-${BUILD_HASH}`;
-const FONT_CACHE_NAME = "protocolos-digitais-fonts-v4";
+const FONT_CACHE_NAME = "protocolos-digitais-fonts-v5";
 const BUILD_ASSETS = []; // preenchido automaticamente no build de produção
 
 // Arquivos locais essenciais para funcionar off-line desde o primeiro acesso.

@@ -1,9 +1,9 @@
 // service-worker.js — mantido sincronizado com sw.js para transição transparente de instalações antigas.
-const VERSAO = "v4";
+const VERSAO = "v5";
 const BUILD_HASH = "dev";
 const PREFIXO_CACHE = "protocolos-digitais-";
 const CACHE_NAME = `${PREFIXO_CACHE}${VERSAO}-${BUILD_HASH}`;
-const FONT_CACHE_NAME = "protocolos-digitais-fonts-v4";
+const FONT_CACHE_NAME = "protocolos-digitais-fonts-v5";
 const BUILD_ASSETS = [];
 
 const ARQUIVOS_DO_APP = [
