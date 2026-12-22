@@ -374,7 +374,7 @@ export const protocols: Protocol[] = [
   {
     id: 'neuro-2',
     category: 'Neurológica',
-    procedure: 'Laminectomia ou outras cirurgias de coluna com implantes ou se cirurgia longa / vários níveis',
+    procedure: 'Laminectomia ou outras cirurgias de coluna com implantes ou se cirurgia longa / vários níveis; Artrodese',
     antibiotic: 'Cefuroxima',
     inductionDose: '1,5g',
     intraOp: '750mg 4/4h',
