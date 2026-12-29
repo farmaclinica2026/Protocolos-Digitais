@@ -3,7 +3,6 @@ import React, { useState, useEffect } from 'react';
 import { motion } from 'motion/react';
 import { ShieldAlert, Activity, Info, Download, Share, X } from 'lucide-react';
 import { AppView } from '../types';
-import { getAppLogoSrc, isIOSDevice } from '../platform';
 
 interface HomeProps { 
   onNavigate: (view: AppView) => void;
@@ -12,17 +11,38 @@ interface HomeProps {
   onShowConsent?: () => void;
 }
 
+const IOS_ICON_NOTICE_KEY = 'protocolos_ios_icon_update_dismissed_v6';
+
 const Home: React.FC<HomeProps> = ({ onNavigate, canInstall, onInstall, onShowConsent }) => {
   const [isIOSNotInstalled, setIsIOSNotInstalled] = useState(false);
   const [showIOSGuide, setShowIOSGuide] = useState(false);
-  const [logoSrc] = useState<string>(() => getAppLogoSrc());
+  const [showIOSIconNotice, setShowIOSIconNotice] = useState(false);
 
   useEffect(() => {
     const isStandalone =
       window.matchMedia('(display-mode: standalone)').matches ||
       (window.navigator as Navigator & { standalone?: boolean }).standalone === true;
-    setIsIOSNotInstalled(isIOSDevice() && !isStandalone);
+    const ua = window.navigator.userAgent.toLowerCase();
+    const isIOS =
+      /iphone|ipad|ipod/.test(ua) ||
+      (ua.includes('macintosh') && navigator.maxTouchPoints > 1);
+    setIsIOSNotInstalled(isIOS && !isStandalone);
+
+    if (isIOS && isStandalone) {
+      try {
+        setShowIOSIconNotice(localStorage.getItem(IOS_ICON_NOTICE_KEY) !== 'true');
+      } catch {
+        setShowIOSIconNotice(true);
+      }
+    }
   }, []);
+
+  const handleDismissIOSIconNotice = () => {
+    try {
+      localStorage.setItem(IOS_ICON_NOTICE_KEY, 'true');
+    } catch {}
+    setShowIOSIconNotice(false);
+  };
 
   return (
     <div className="flex flex-col min-h-screen bg-slate-50 pb-10">
@@ -48,7 +68,7 @@ const Home: React.FC<HomeProps> = ({ onNavigate, canInstall, onInstall, onShowCo
             className="inline-block bg-white p-2 rounded-2xl mb-4 shadow-xl"
           >
             <img 
-              src={logoSrc} 
+              src="/icon-app.svg?v=9" 
               alt="Logo Protocolos Digitais" 
               className="w-16 h-16 object-contain"
               referrerPolicy="no-referrer"
@@ -122,6 +142,46 @@ const Home: React.FC<HomeProps> = ({ onNavigate, canInstall, onInstall, onShowCo
             </p>
           </button>
         </motion.div>
+
+        {showIOSIconNotice && (
+          <motion.div
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="mt-6 bg-amber-50 border border-amber-200 rounded-3xl p-5 text-amber-950 shadow-sm"
+            role="status"
+          >
+            <div className="flex items-start justify-between gap-3">
+              <div className="flex-1 min-w-0">
+                <h2 className="text-xs font-extrabold text-amber-900 uppercase tracking-wide">
+                  Atualize o ícone na Tela de Início
+                </h2>
+                <p className="mt-1.5 text-[11px] text-amber-900/90 leading-relaxed">
+                  No iPhone/iPad, o ícone salvo na tela inicial não muda sozinho. Para exibir o ícone atualizado:
+                </p>
+                <ol className="mt-2 text-[11px] text-amber-900/90 space-y-1.5 list-decimal pl-4 leading-relaxed">
+                  <li>Segure o ícone antigo na Tela de Início e toque em <strong>Remover App</strong> / <strong>Apagar Favorito</strong>.</li>
+                  <li>Abra o endereço do aplicativo no <strong>Safari</strong> e toque em <span className="inline-flex items-center gap-1 font-bold"><Share className="w-3 h-3" /> Compartilhar</span>.</li>
+                  <li>Selecione <strong>Adicionar à Tela de Início</strong>.</li>
+                </ol>
+                <button
+                  type="button"
+                  onClick={handleDismissIOSIconNotice}
+                  className="mt-3 px-4 py-2 bg-amber-900 hover:bg-amber-950 text-white rounded-xl text-[11px] font-bold transition-colors cursor-pointer"
+                >
+                  Entendi, não mostrar novamente
+                </button>
+              </div>
+              <button
+                type="button"
+                onClick={handleDismissIOSIconNotice}
+                className="min-h-[40px] min-w-[40px] -mt-1 -mr-1 rounded-full flex items-center justify-center text-amber-800 hover:bg-amber-100 transition-colors cursor-pointer flex-shrink-0"
+                aria-label="Fechar aviso"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+          </motion.div>
+        )}
 
         {/* Info Card - Interativo para acessar o Termo de Ciência */}
         <motion.button 

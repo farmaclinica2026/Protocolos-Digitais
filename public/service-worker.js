@@ -1,9 +1,9 @@
 // service-worker.js — mantido sincronizado com sw.js para transição transparente de instalações antigas.
-const VERSAO = "v5";
+const VERSAO = "v9";
 const BUILD_HASH = "dev";
 const PREFIXO_CACHE = "protocolos-digitais-";
 const CACHE_NAME = `${PREFIXO_CACHE}${VERSAO}-${BUILD_HASH}`;
-const FONT_CACHE_NAME = "protocolos-digitais-fonts-v5";
+const FONT_CACHE_NAME = "protocolos-digitais-fonts-v9";
 const BUILD_ASSETS = [];
 
 const ARQUIVOS_DO_APP = [
@@ -11,20 +11,19 @@ const ARQUIVOS_DO_APP = [
   "/index.html",
   "/app.js",
   "/style.css",
-  "/manifest.webmanifest",
+  "/manifest.webmanifest?v=9",
+  "/icon-app.svg?v=9",
+  "/icon-app-192.png?v=9",
+  "/icon-app-512.png?v=9",
+  "/icon-app-maskable-512.png?v=9",
+  "/icon-app-touch-180.png?v=9",
   "/favicon.svg",
-  "/favicon-natal.svg",
   "/apple-touch-icon.png",
   "/pwa-192x192.png",
   "/pwa-512x512.png",
   "/pwa-maskable-512x512.png",
   "/pwa-192x192.svg",
-  "/pwa-512x512.svg",
-  "/pwa-natal-192x192.png",
-  "/pwa-natal-512x512.png",
-  "/pwa-natal-maskable-512x512.png",
-  "/pwa-natal-192x192.svg",
-  "/pwa-natal-512x512.svg"
+  "/pwa-512x512.svg"
 ];
 
 const TODOS_ARQUIVOS = Array.from(new Set([...ARQUIVOS_DO_APP, ...BUILD_ASSETS]));
@@ -91,8 +90,6 @@ self.addEventListener("fetch", (event) => {
         return (
           (await cache.match("/index.html")) ||
           (await cache.match("/")) ||
-          (await caches.match("/index.html")) ||
-          (await caches.match("/")) ||
           Response.error()
         );
       };
@@ -131,7 +128,7 @@ self.addEventListener("fetch", (event) => {
 
   event.respondWith((async () => {
     const cache = await caches.open(CACHE_NAME);
-    const respostaAtual = await cache.match(event.request, { ignoreSearch: true });
+    const respostaAtual = await cache.match(event.request);
     if (respostaAtual) return respostaAtual;
 
     try {
@@ -155,7 +152,7 @@ self.addEventListener("fetch", (event) => {
       }
       return networkResponse;
     } catch {
-      return (await caches.match(event.request, { ignoreSearch: true })) || Response.error();
+      return (await cache.match(event.request)) || Response.error();
     }
   })());
 });

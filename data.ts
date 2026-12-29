@@ -29,7 +29,7 @@ export const protocols: Protocol[] = [
     procedure: 'Reconstruções Complexas (com uso de enxertos ósseos ou materiais aloplásticos)',
     antibiotic: 'Cefazolina + Metronidazol',
     inductionDose: '2g + 500mg',
-    intraOp: 'X',
+    intraOp: '-',
     duration: '24-48h',
     postOpInterval: '1g 12/12h (Cef) + 500mg 12/12h (Metro)'
   },
@@ -39,7 +39,7 @@ export const protocols: Protocol[] = [
     procedure: 'Fraturas Maxilofaciais Abertas (com comunicação com cavidade oral ou seios paranasais)',
     antibiotic: 'Cefazolina + Metronidazol',
     inductionDose: '2g + 500mg',
-    intraOp: 'X',
+    intraOp: '-',
     duration: '24-72h (dependendo da extensão da contaminação, tipo de fratura e da estabilidade cirúrgica)',
     postOpInterval: '1g 12/12h (Cef) + 500mg 12/12h (Metro)'
   },
@@ -120,7 +120,7 @@ export const protocols: Protocol[] = [
   {
     id: 'tor-1',
     category: 'Torácica',
-    procedure: 'Toracotomia; Pneumectomia; Cirurgia do mediastino; Correção de hérnia/eventração diafragmática; Correção de pectus; Decorticação pulmonar; Pericardiectomia; Ressecção de estenose de traquéia; Ressecção de tumor pleural; Ressecção pulmonar (Nodulectomia, Segmentectomia, Lobectomia); Toracectomia (tumor de parede); Traqueostomia aberta; Videotoracoscopia cirúrgica',
+    procedure: 'Toracotomia; Pneumectomia; Cirurgia do mediastino; Correção de hérnia/eventração diafragmática; Correção de pectus; Decorticação pulmonar; Pericardiectomia; Ressecção de estenose de traqueia; Ressecção de tumor pleural; Ressecção pulmonar (Nodulectomia, Segmentectomia, Lobectomia); Toracectomia (tumor de parede); Traqueostomia aberta; Videotoracoscopia cirúrgica',
     antibiotic: 'Cefazolina',
     inductionDose: '2g',
     intraOp: '1g 4/4h',
@@ -172,7 +172,7 @@ export const protocols: Protocol[] = [
   {
     id: 'gastro-4',
     category: 'Gastrointestinal',
-    procedure: 'Apendicectomia perfurada / abcesso',
+    procedure: 'Apendicectomia perfurada / abscesso',
     antibiotic: 'Ceftriaxona + Metronidazol',
     inductionDose: '-',
     intraOp: '-',
@@ -518,7 +518,7 @@ export const protocols: Protocol[] = [
   {
     id: 'orto-4',
     category: 'Ortopédica',
-    procedure: 'Fixação de fraturas fechadas, fratura de quadril com pinos/Hastes, Retirada de sintese (sem infecção)',
+    procedure: 'Fixação de fraturas fechadas, fratura de quadril com pinos/Hastes, Retirada de síntese (sem infecção)',
     antibiotic: 'Cefazolina',
     inductionDose: '2g',
     intraOp: '1g 4/4h',
@@ -764,7 +764,7 @@ export const protocols: Protocol[] = [
   {
     id: 'uro-10',
     category: 'Urológica',
-    procedure: 'Estudos urodinâmicos, cistoscopia e pielografia retrógada simples',
+    procedure: 'Estudos urodinâmicos, cistoscopia e pielografia retrógrada simples',
     antibiotic: 'Baixo risco: não necessita\nAlto risco: Ciprofloxacino',
     inductionDose: '500mg VO (Alto risco)',
     intraOp: '-',
@@ -834,7 +834,7 @@ export const protocols: Protocol[] = [
   {
     id: 'uro-18',
     category: 'Urológica',
-    procedure: 'Esfincter artificial',
+    procedure: 'Esfíncter artificial',
     antibiotic: 'Ceftriaxona',
     inductionDose: '1g',
     intraOp: '-',
@@ -878,7 +878,7 @@ export const protocols: Protocol[] = [
   {
     id: 'oft-2',
     category: 'Oftalmológica',
-    procedure: 'Facectomia, facoemulsificação, vitrectomia, introflexção, escleral, trabeculotomia, implante de tubo, correção de estrabismo, sutura de perfurantes, evisceração, enucleação, dacriocistorrinostomia, glaucoma',
+    procedure: 'Facectomia, facoemulsificação, vitrectomia, introflexão, escleral, trabeculotomia, implante de tubo, correção de estrabismo, sutura de perfurantes, evisceração, enucleação, dacriocistorrinostomia, glaucoma',
     antibiotic: 'Não está indicado antibioticoterapia endovenosa\n\nPode utilizar moxifloxacino colírio 1 hora antes do início do procedimento',
     inductionDose: '-',
     intraOp: '-',
@@ -890,7 +890,7 @@ export const protocols: Protocol[] = [
   {
     id: 'vasc-1',
     category: 'Vascular',
-    procedure: 'Varizes - Baixo risco (ligaduras de perfurantes e colaterais), Fistulas arteriovenosa',
+    procedure: 'Varizes - Baixo risco (ligaduras de perfurantes e colaterais), Fístulas arteriovenosas',
     antibiotic: 'Sem Indicação',
     inductionDose: '-',
     intraOp: '-',

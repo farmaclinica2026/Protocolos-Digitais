@@ -116,7 +116,10 @@ const App: React.FC = () => {
 
   const navigateTo = (newView: AppView) => {
     if (newView !== view) {
-      window.history.pushState({ view: newView }, '', `#${newView}`);
+      const nextUrl = newView === 'home'
+        ? window.location.pathname + window.location.search
+        : `#${newView}`;
+      window.history.pushState({ view: newView }, '', nextUrl);
       setView(newView);
     }
   };
@@ -183,6 +186,7 @@ const App: React.FC = () => {
       <AnimatePresence>
         {!consentAccepted && (
           <ConsentModal 
+            key="consent-required"
             onAccept={() => {
               try {
                 localStorage.setItem('protocolos_consent_accepted', 'true');
@@ -193,6 +197,7 @@ const App: React.FC = () => {
         )}
         {showConsentReview && (
           <ConsentModal 
+            key="consent-review"
             onAccept={() => {}} 
             isReviewMode={true}
             onClose={() => setShowConsentReview(false)}
@@ -206,7 +211,14 @@ const App: React.FC = () => {
         {view === 'home' ? (
           renderView()
         ) : (
-          <div className="max-w-4xl mx-auto px-4 pt-8 pb-12">
+          <motion.div
+            key={`section-${view}`}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.15 }}
+            className="max-w-4xl mx-auto px-4 pt-8 pb-12"
+          >
             {renderView()}
             {/* Footer Disclaimer persistente nas seções - Interativo para acessar o Termo de Ciência */}
             <motion.button 
@@ -229,7 +241,7 @@ const App: React.FC = () => {
                 Versão 1.0
               </p>
             </motion.button>
-          </div>
+          </motion.div>
         )}
       </AnimatePresence>
     </div>

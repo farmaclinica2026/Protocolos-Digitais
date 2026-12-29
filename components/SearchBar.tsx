@@ -14,6 +14,7 @@ const SearchBar: React.FC<SearchBarProps> = ({ value, onChange }) => {
       </div>
       <input
         type="text"
+        aria-label="Buscar cirurgia ou antibiótico"
         className="block w-full pl-10 pr-3 py-3 border border-gray-300 rounded-lg leading-5 bg-white placeholder-gray-500 focus:outline-none focus:placeholder-gray-400 focus:ring-1 focus:ring-blue-500 focus:border-blue-500 sm:text-sm shadow-sm"
         placeholder="Buscar cirurgia ou antibiótico (ex: Apêndice, Cefazolina)"
         value={value}

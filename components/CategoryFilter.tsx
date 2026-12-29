@@ -14,9 +14,11 @@ const CategoryFilter: React.FC<CategoryFilterProps> = ({ categories, selectedCat
   // Inicializa o contexto de áudio
   const getAudioContext = () => {
     if (!audioCtxRef.current) {
-      const AudioContext = window.AudioContext || (window as any).webkitAudioContext;
-      if (AudioContext) {
-        audioCtxRef.current = new AudioContext();
+      const AudioContextCtor =
+        window.AudioContext ||
+        (window as Window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+      if (AudioContextCtor) {
+        audioCtxRef.current = new AudioContextCtor();
       }
     }
     return audioCtxRef.current;
@@ -75,6 +77,7 @@ const CategoryFilter: React.FC<CategoryFilterProps> = ({ categories, selectedCat
       {/* Dropdown de Categorias - Visível em todas as resoluções */}
       <div className="relative mb-4">
         <select
+          aria-label="Filtrar por especialidade médica"
           value={selectedCategory}
           onChange={(e) => handleSelect(e.target.value)}
           className="appearance-none w-full bg-blue-50 border border-blue-200 text-blue-900 py-3 px-4 pr-8 rounded-lg leading-tight focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 shadow-sm transition-shadow cursor-pointer font-medium"

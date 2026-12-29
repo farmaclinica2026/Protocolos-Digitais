@@ -250,7 +250,7 @@ export const renalDoses: RenalDose[] = [
     egfr30_50: 'Não requer ajuste',
     egfr_30: 'Não requer ajuste',
     dialysis: 'Não requer ajuste',
-    notes: 'Bolsa pronta para uso; Monitorar associações interações medicamentosas graves documentadas;'
+    notes: 'Bolsa pronta para uso; Monitorar associações e interações medicamentosas graves documentadas;'
   },
   {
     drug: 'Meropenem',

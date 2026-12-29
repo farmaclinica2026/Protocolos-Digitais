@@ -59,7 +59,11 @@ const ProtocolTable: React.FC<ProtocolTableProps> = ({ protocols }) => {
           <tbody className="bg-white divide-y divide-gray-200 text-sm">
             {protocols.map((protocol) => {
                const isHighRisk = protocol.procedure.toLowerCase().includes('alto risco') || protocol.procedure.toLowerCase().includes('perfurada');
-               const isNoAntibiotic = protocol.antibiotic.toLowerCase().includes('não indicado') || protocol.antibiotic.toLowerCase().includes('sem indicação');
+               const antibioticLower = protocol.antibiotic.toLowerCase();
+               const isNoAntibiotic =
+                 antibioticLower.includes('não indicado') ||
+                 antibioticLower.includes('sem indicação') ||
+                 antibioticLower.includes('não está indicado');
 
               return (
                 <tr key={protocol.id} className="hover:bg-slate-50 transition-colors">

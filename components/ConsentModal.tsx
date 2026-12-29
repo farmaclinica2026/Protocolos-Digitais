@@ -21,10 +21,17 @@ const ConsentModal: React.FC<ConsentModalProps> = ({ onAccept, isReviewMode = fa
 
   if (declined) {
     return (
-      <div className="fixed inset-0 bg-slate-900 z-50 flex items-center justify-center p-4">
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        transition={{ duration: 0.2 }}
+        className="fixed inset-0 bg-slate-900 z-50 flex items-center justify-center p-4"
+      >
         <motion.div 
           initial={{ scale: 0.95, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
+          exit={{ scale: 0.95, opacity: 0 }}
           className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-red-100 text-center space-y-6"
         >
           <div className="w-16 h-16 bg-red-50 rounded-full flex items-center justify-center mx-auto text-red-500">
@@ -48,15 +55,22 @@ const ConsentModal: React.FC<ConsentModalProps> = ({ onAccept, isReviewMode = fa
             </button>
           </div>
         </motion.div>
-      </div>
+      </motion.div>
     );
   }
 
   return (
-    <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-md z-50 flex items-center justify-center p-4 overflow-y-auto">
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.2 }}
+      className="fixed inset-0 bg-slate-900/60 backdrop-blur-md z-50 flex items-center justify-center p-4 overflow-y-auto"
+    >
       <motion.div 
         initial={{ y: 20, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
+        exit={{ y: 20, opacity: 0 }}
         className="bg-white rounded-3xl max-w-xl w-full shadow-2xl border border-slate-100 overflow-hidden my-8"
       >
         {/* Header */}
@@ -189,7 +203,7 @@ const ConsentModal: React.FC<ConsentModalProps> = ({ onAccept, isReviewMode = fa
           )}
         </div>
       </motion.div>
-    </div>
+    </motion.div>
   );
 };
 

@@ -2,7 +2,6 @@
 import React, { useState, useMemo } from 'react';
 import { Search, Info, AlertTriangle, Home, Calculator, Eraser, Filter, X } from 'lucide-react';
 import { renalDoses } from '../renalData';
-import { getAppLogoSrc } from '../platform';
 
 interface RenalAdjustmentSectionProps {
   onBack: () => void;
@@ -78,6 +77,8 @@ const DoseItem = ({ label, value, isHighlighted, weight }: { label: string, valu
       const unit = match[3].toLowerCase();
       const isUI = unit.includes('ui');
       const baseUnit = isUI ? 'UI' : (unit.includes('mg') ? 'mg' : 'g');
+      const matchEnd = (match.index ?? 0) + match[0].length;
+      const isPerDay = /^\/dia\b/i.test(value.slice(matchEnd));
 
       const minDose = minVal * weightNum;
       const maxDose = maxVal ? maxVal * weightNum : null;
@@ -92,8 +93,9 @@ const DoseItem = ({ label, value, isHighlighted, weight }: { label: string, valu
         return `${num.toLocaleString('pt-BR', { maximumFractionDigits: 0 })} ${baseUnit}`;
       };
 
-      const result = maxDose ? `${formatNum(minDose)} - ${formatNum(maxDose)}` : formatNum(minDose);
-      return { original: match[0], calculated: result };
+      const baseResult = maxDose ? `${formatNum(minDose)} - ${formatNum(maxDose)}` : formatNum(minDose);
+      const result = isPerDay ? `${baseResult} / dia` : baseResult;
+      return { original: isPerDay ? `${match[0]}/dia` : match[0], calculated: result };
     });
   }, [value, weight]);
 
@@ -119,10 +121,8 @@ const DoseItem = ({ label, value, isHighlighted, weight }: { label: string, valu
 const RenalAdjustmentSection: React.FC<RenalAdjustmentSectionProps> = ({ onBack }) => {
   const [search, setSearch] = useState('');
   const [categoryFilter, setCategoryFilter] = useState('all');
-  const [logoSrc] = useState<string>(() => getAppLogoSrc());
   const [crcl, setCrcl] = useState<{
     egfrIndexed: number;
-    egfrNonNormalized: number;
     bsa: number | null;
     egfrPatientBSA: number | null;
   } | null>(null);
@@ -135,15 +135,33 @@ const RenalAdjustmentSection: React.FC<RenalAdjustmentSectionProps> = ({ onBack 
   const [calcError, setCalcError] = useState('');
   const [showCalcInfo, setShowCalcInfo] = useState(false);
 
+  const resetResultOnEdit = () => {
+    if (crcl !== null) setCrcl(null);
+    if (calcError) setCalcError('');
+  };
+
   const handleCalculateCrcl = () => {
-    const parseDecimal = (val: string) => parseFloat(val.trim().replace(',', '.'));
-    const numAge = parseDecimal(age);
-    const numCreatinine = parseDecimal(creatinine);
-    const numHeight = parseDecimal(height);
-    const numWeight = parseDecimal(weight);
+    const parseStrictDecimal = (val: string): number => {
+      const trimmed = val.trim();
+      if (!/^\d+(?:[.,]\d+)?$/.test(trimmed)) return NaN;
+      return parseFloat(trimmed.replace(',', '.'));
+    };
+    const numAge = parseStrictDecimal(age);
+    const numCreatinine = parseStrictDecimal(creatinine);
+    const numHeight = height.trim() ? parseStrictDecimal(height) : NaN;
+    const numWeight = weight.trim() ? parseStrictDecimal(weight) : NaN;
 
     if (isNaN(numAge) || isNaN(numCreatinine) || numAge <= 0 || numCreatinine <= 0) {
       setCalcError('Por favor, preencha Idade, Creatinina e Gênero corretamente.');
+      setCrcl(null);
+      return;
+    }
+
+    if (
+      (height.trim() && (isNaN(numHeight) || numHeight <= 0)) ||
+      (weight.trim() && (isNaN(numWeight) || numWeight <= 0))
+    ) {
+      setCalcError('Por favor, informe valores numéricos válidos para Altura e Peso.');
       setCrcl(null);
       return;
     }
@@ -171,7 +189,6 @@ const RenalAdjustmentSection: React.FC<RenalAdjustmentSectionProps> = ({ onBack 
     
     setCrcl({
       egfrIndexed: Math.round(egfrIndexed),
-      egfrNonNormalized: Math.round(egfrIndexed),
       bsa: bsa ? Number(bsa.toFixed(2)) : null,
       egfrPatientBSA: egfrPatientBSA ? Math.round(egfrPatientBSA) : null
     });
@@ -212,7 +229,7 @@ const RenalAdjustmentSection: React.FC<RenalAdjustmentSectionProps> = ({ onBack 
       <div className="flex items-center justify-between mb-8">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 bg-white rounded-xl flex items-center justify-center shadow-sm border border-green-100 p-1">
-            <img src={logoSrc} alt="Logo" className="w-full h-full object-contain" referrerPolicy="no-referrer" />
+            <img src="/icon-app.svg?v=9" alt="Logo" className="w-full h-full object-contain" referrerPolicy="no-referrer" />
           </div>
           <div>
             <h2 className="text-sm font-bold text-green-700 uppercase leading-tight">Guia Rápido para ajuste de antimicrobianos</h2>
@@ -233,9 +250,11 @@ const RenalAdjustmentSection: React.FC<RenalAdjustmentSectionProps> = ({ onBack 
           <Calculator className="w-5 h-5 text-green-600" />
           <span>Calculadora de Função Renal (CKD-EPI 2021)</span>
           <button 
+            type="button"
             onClick={() => setShowCalcInfo(!showCalcInfo)}
             className="p-1 text-gray-400 hover:text-green-600 transition-colors"
             title="Informações sobre a calculadora"
+            aria-label="Informações sobre a calculadora"
           >
             <Info className="w-4 h-4" />
           </button>
@@ -247,7 +266,12 @@ const RenalAdjustmentSection: React.FC<RenalAdjustmentSectionProps> = ({ onBack 
               <p className="font-bold uppercase tracking-tight flex items-center gap-1.5">
                 <Info className="w-3 h-3" /> Notas da Calculadora
               </p>
-              <button onClick={() => setShowCalcInfo(false)} className="text-blue-400 hover:text-blue-600 p-1">
+              <button
+                type="button"
+                onClick={() => setShowCalcInfo(false)}
+                className="text-blue-400 hover:text-blue-600 p-1"
+                aria-label="Fechar notas da calculadora"
+              >
                 <X className="w-3.5 h-3.5" />
               </button>
             </div>
@@ -262,24 +286,24 @@ const RenalAdjustmentSection: React.FC<RenalAdjustmentSectionProps> = ({ onBack 
         )}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           <div>
-            <label className="block text-xs font-medium text-gray-600 mb-1">Idade (anos)</label>
-            <input type="number" value={age} onChange={e => setAge(e.target.value)} placeholder="Ex: 65" className="w-full p-2 border border-gray-300 rounded-md focus:ring-1 focus:ring-green-500" />
+            <label htmlFor="renal-age" className="block text-xs font-medium text-gray-600 mb-1">Idade (anos)</label>
+            <input id="renal-age" type="number" min="0" step="any" value={age} onChange={e => { setAge(e.target.value); resetResultOnEdit(); }} placeholder="Ex: 65" className="w-full p-2 border border-gray-300 rounded-md focus:ring-1 focus:ring-green-500" />
           </div>
           <div>
-            <label className="block text-xs font-medium text-gray-600 mb-1">Creatinina (mg/dL)</label>
-            <input type="number" value={creatinine} onChange={e => setCreatinine(e.target.value)} placeholder="Ex: 1.2" step="0.1" className="w-full p-2 border border-gray-300 rounded-md focus:ring-1 focus:ring-green-500" />
+            <label htmlFor="renal-creatinine" className="block text-xs font-medium text-gray-600 mb-1">Creatinina (mg/dL)</label>
+            <input id="renal-creatinine" type="number" min="0" step="any" value={creatinine} onChange={e => { setCreatinine(e.target.value); resetResultOnEdit(); }} placeholder="Ex: 1.2" className="w-full p-2 border border-gray-300 rounded-md focus:ring-1 focus:ring-green-500" />
           </div>
           <div>
-            <label className="block text-xs font-medium text-gray-600 mb-1">Altura (cm) <span className="text-[10px] text-gray-400 font-normal">(Opcional)</span></label>
-            <input type="number" value={height} onChange={e => setHeight(e.target.value)} placeholder="Ex: 170" className="w-full p-2 border border-gray-300 rounded-md focus:ring-1 focus:ring-green-500" />
+            <label htmlFor="renal-height" className="block text-xs font-medium text-gray-600 mb-1">Altura (cm) <span className="text-[10px] text-gray-400 font-normal">(Opcional)</span></label>
+            <input id="renal-height" type="number" min="0" step="any" value={height} onChange={e => { setHeight(e.target.value); resetResultOnEdit(); }} placeholder="Ex: 170" className="w-full p-2 border border-gray-300 rounded-md focus:ring-1 focus:ring-green-500" />
           </div>
           <div>
-            <label className="block text-xs font-medium text-gray-600 mb-1">Peso (kg) <span className="text-[10px] text-gray-400 font-normal">(Opcional)</span></label>
-            <input type="number" value={weight} onChange={e => setWeight(e.target.value)} placeholder="Ex: 70" className="w-full p-2 border border-gray-300 rounded-md focus:ring-1 focus:ring-green-500" />
+            <label htmlFor="renal-weight" className="block text-xs font-medium text-gray-600 mb-1">Peso (kg) <span className="text-[10px] text-gray-400 font-normal">(Opcional)</span></label>
+            <input id="renal-weight" type="number" min="0" step="any" value={weight} onChange={e => { setWeight(e.target.value); resetResultOnEdit(); }} placeholder="Ex: 70" className="w-full p-2 border border-gray-300 rounded-md focus:ring-1 focus:ring-green-500" />
           </div>
           <div>
-            <label className="block text-xs font-medium text-gray-600 mb-1">Gênero</label>
-            <select value={gender} onChange={e => setGender(e.target.value)} className="w-full p-2 border border-gray-300 rounded-md bg-white focus:ring-1 focus:ring-green-500">
+            <label htmlFor="renal-gender" className="block text-xs font-medium text-gray-600 mb-1">Gênero</label>
+            <select id="renal-gender" value={gender} onChange={e => { setGender(e.target.value); resetResultOnEdit(); }} className="w-full p-2 border border-gray-300 rounded-md bg-white focus:ring-1 focus:ring-green-500">
               <option value="male">Masculino</option>
               <option value="female">Feminino</option>
             </select>
@@ -304,11 +328,6 @@ const RenalAdjustmentSection: React.FC<RenalAdjustmentSectionProps> = ({ onBack 
               <p className="text-2xl sm:text-3xl font-black tabular-nums">{crcl.egfrIndexed} <span className="text-xs sm:text-sm font-normal">mL/min/1.73m²</span></p>
             </div>
             
-            <div className="bg-white/30 p-2 rounded-lg border border-green-100/50">
-              <p className="text-[9px] font-bold text-green-600/70 uppercase mb-0.5 leading-tight">eGFR sem normalização (BSA 1.73)</p>
-              <p className="text-base font-bold text-green-800 tabular-nums">{crcl.egfrNonNormalized} <span className="text-[10px] font-normal">mL/min</span></p>
-            </div>
-            
             {crcl.bsa !== null && (
               <div className="bg-white/30 p-2 rounded-lg border border-green-100/50">
                 <p className="text-[9px] font-bold text-green-600/70 uppercase mb-0.5 leading-tight">BSA (Du Bois)</p>
@@ -317,8 +336,8 @@ const RenalAdjustmentSection: React.FC<RenalAdjustmentSectionProps> = ({ onBack 
             )}
             
             {crcl.egfrPatientBSA !== null && (
-              <div className="bg-white/30 p-2 rounded-lg border border-green-100/50 sm:col-span-2">
-                <p className="text-[9px] font-bold text-green-600/70 uppercase mb-0.5 leading-tight">eGFR para este BSA</p>
+              <div className="bg-white/30 p-2 rounded-lg border border-green-100/50">
+                <p className="text-[9px] font-bold text-green-600/70 uppercase mb-0.5 leading-tight">eGFR sem normalização (para este BSA)</p>
                 <p className="text-base font-bold text-green-800 tabular-nums">{crcl.egfrPatientBSA} <span className="text-[10px] font-normal">mL/min</span></p>
               </div>
             )}
@@ -336,6 +355,7 @@ const RenalAdjustmentSection: React.FC<RenalAdjustmentSectionProps> = ({ onBack 
           </div>
           <input
             type="text"
+            aria-label="Buscar antimicrobiano, antifúngico ou antiviral"
             className="block w-full pl-10 pr-3 py-3 border border-gray-300 rounded-xl leading-5 bg-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent shadow-sm"
             placeholder="Buscar antimicrobiano, antifúngico ou antiviral (ex: Meropenem, Aciclovir)"
             value={search}
@@ -348,6 +368,7 @@ const RenalAdjustmentSection: React.FC<RenalAdjustmentSectionProps> = ({ onBack 
             <Filter className="h-4 w-4 text-gray-400" />
           </div>
           <select
+            aria-label="Filtrar por categoria de antimicrobiano"
             value={categoryFilter}
             onChange={(e) => setCategoryFilter(e.target.value)}
             className="block w-full pl-10 pr-10 py-3 border border-gray-300 rounded-xl leading-5 bg-white text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent shadow-sm appearance-none font-medium"

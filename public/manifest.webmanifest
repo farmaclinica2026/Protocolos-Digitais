@@ -11,25 +11,25 @@
   "theme_color": "#00579D",
   "icons": [
     {
-      "src": "/pwa-natal-192x192.png",
+      "src": "/icon-app-192.png?v=9",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/pwa-natal-512x512.png",
+      "src": "/icon-app-512.png?v=9",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/pwa-natal-maskable-512x512.png",
+      "src": "/icon-app-maskable-512.png?v=9",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
     },
     {
-      "src": "/pwa-natal-512x512.svg",
+      "src": "/icon-app.svg?v=9",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"

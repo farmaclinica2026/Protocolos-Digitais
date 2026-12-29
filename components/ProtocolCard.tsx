@@ -8,7 +8,11 @@ interface ProtocolCardProps {
 
 const ProtocolCard: React.FC<ProtocolCardProps> = ({ protocol }) => {
   const isHighRisk = protocol.procedure.toLowerCase().includes('alto risco') || protocol.procedure.toLowerCase().includes('perfurada');
-  const isNoAntibiotic = protocol.antibiotic.toLowerCase().includes('não indicado') || protocol.antibiotic.toLowerCase().includes('sem indicação');
+  const antibioticLower = protocol.antibiotic.toLowerCase();
+  const isNoAntibiotic =
+    antibioticLower.includes('não indicado') ||
+    antibioticLower.includes('sem indicação') ||
+    antibioticLower.includes('não está indicado');
 
   return (
     <div className={`bg-white rounded-lg shadow-sm border ${isNoAntibiotic ? 'border-gray-200' : 'border-l-4 border-l-blue-500 border-y-gray-200 border-r-gray-200'} p-5 hover:shadow-md transition-shadow`}>

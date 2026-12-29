@@ -7,7 +7,6 @@ import SearchBar from './SearchBar';
 import ProtocolTable from './ProtocolTable';
 import CategoryFilter from './CategoryFilter';
 import GeneralGuidelines from './GeneralGuidelines';
-import { getAppLogoSrc } from '../platform';
 
 interface ProphylaxisSectionProps {
   onBack: () => void;
@@ -19,7 +18,6 @@ const ProphylaxisSection: React.FC<ProphylaxisSectionProps> = ({ onBack }) => {
   const [activeTab, setActiveTab] = useState<LocalTabType>('adults');
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('Todos');
-  const [logoSrc] = useState<string>(() => getAppLogoSrc());
   const hasRegisteredAccess = useRef(false);
 
   useEffect(() => {
@@ -52,7 +50,7 @@ const ProphylaxisSection: React.FC<ProphylaxisSectionProps> = ({ onBack }) => {
       <div className="flex items-start justify-between mb-6 gap-2">
         <div className="flex items-center gap-3 flex-1 min-w-0">
           <div className="w-10 h-10 bg-white rounded-xl flex items-center justify-center shadow-sm border border-blue-100 flex-shrink-0 p-1">
-            <img src={logoSrc} alt="Logo" className="w-full h-full object-contain" referrerPolicy="no-referrer" />
+            <img src="/icon-app.svg?v=9" alt="Logo" className="w-full h-full object-contain" referrerPolicy="no-referrer" />
           </div>
           <div className="flex flex-col min-w-0">
             <h2 className="text-sm font-black text-blue-800 uppercase leading-tight">ANTIBIOTICOPROFILAXIA PERIOPERATÓRIA</h2>
