@@ -1,10 +1,10 @@
 
 import React, { useState, useEffect } from 'react';
-import { motion } from 'motion/react';
-import { ShieldAlert, Activity, Info, Download, Share, X } from 'lucide-react';
+import { motion, useReducedMotion } from 'motion/react';
+import { ShieldAlert, Activity, Info, Download, Share, X, ArrowRight } from 'lucide-react';
 import { AppView } from '../types';
 
-interface HomeProps { 
+interface HomeProps {
   onNavigate: (view: AppView) => void;
   canInstall?: boolean;
   onInstall?: () => void;
@@ -17,6 +17,7 @@ const Home: React.FC<HomeProps> = ({ onNavigate, canInstall, onInstall, onShowCo
   const [isIOSNotInstalled, setIsIOSNotInstalled] = useState(false);
   const [showIOSGuide, setShowIOSGuide] = useState(false);
   const [showIOSIconNotice, setShowIOSIconNotice] = useState(false);
+  const shouldReduceMotion = useReducedMotion();
 
   useEffect(() => {
     const isStandalone =
@@ -45,60 +46,93 @@ const Home: React.FC<HomeProps> = ({ onNavigate, canInstall, onInstall, onShowCo
   };
 
   return (
-    <div className="flex flex-col min-h-screen bg-slate-50 pb-10">
-      {/* Header SUS Style */}
-      <header className="bg-[#00579D] pt-12 pb-28 px-6 relative rounded-b-[40px] shadow-lg overflow-hidden">
-        <motion.div 
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1, repeat: Infinity, repeatType: "reverse" }}
-          className="absolute top-[-20px] right-[-20px] w-40 h-40 bg-white/10 rounded-full blur-2xl"
-        ></motion.div>
-        <motion.div 
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1.5, repeat: Infinity, repeatType: "reverse", delay: 0.5 }}
-          className="absolute bottom-[-20px] left-[-20px] w-60 h-60 bg-white/5 rounded-full blur-3xl"
-        ></motion.div>
-        
-        <div className="max-w-md mx-auto relative z-10 text-center">
-          <motion.div 
-            initial={{ y: -20, opacity: 0 }}
+    <div className="flex flex-col min-h-screen bg-[#F5F8FC] pb-12">
+      {/* Cabeçalho azul clínico com gradiente direcional */}
+      <header className="relative overflow-hidden bg-gradient-to-br from-[#072B7A] via-[#0B47B0] to-[#0E63D9] pt-12 sm:pt-14 pb-28 sm:pb-32 px-6">
+        <motion.div
+          aria-hidden="true"
+          animate={
+            shouldReduceMotion
+              ? undefined
+              : { x: [0, -28, 0], y: [0, 22, 0], scale: [1, 1.12, 1], opacity: [0.14, 0.22, 0.14] }
+          }
+          transition={{ duration: 14, repeat: Infinity, ease: 'easeInOut' }}
+          className="pointer-events-none absolute -top-24 -right-24 w-80 h-80 rounded-full bg-[#38BDF8] blur-3xl will-change-transform"
+        />
+        <motion.div
+          aria-hidden="true"
+          animate={
+            shouldReduceMotion
+              ? undefined
+              : { x: [0, 32, 0], y: [0, -20, 0], scale: [1, 1.1, 1], opacity: [0.35, 0.5, 0.35] }
+          }
+          transition={{ duration: 18, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
+          className="pointer-events-none absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-[#041B52] blur-3xl will-change-transform"
+        />
+        <motion.div
+          aria-hidden="true"
+          animate={
+            shouldReduceMotion
+              ? undefined
+              : { x: ['-30%', '30%'], opacity: [0.04, 0.1, 0.04] }
+          }
+          transition={{ duration: 16, repeat: Infinity, repeatType: 'reverse', ease: 'easeInOut' }}
+          className="pointer-events-none absolute inset-y-0 left-1/4 w-1/2 bg-gradient-to-r from-transparent via-white to-transparent blur-2xl -skew-x-12 will-change-transform"
+        />
+
+        <div className="max-w-2xl mx-auto relative z-10 text-center flex flex-col items-center">
+          <motion.div
+            initial={{ y: -12, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
-            className="inline-block bg-white p-2 rounded-2xl mb-4 shadow-xl"
+            transition={{ duration: 0.25 }}
+            className="p-2 rounded-[26px] bg-white/15 border border-white/25 backdrop-blur-sm shadow-[0_14px_30px_rgba(3,20,64,0.35)] mb-5"
           >
-            <img 
-              src="/icon-app.svg?v=9" 
-              alt="Logo Protocolos Digitais" 
-              className="w-16 h-16 object-contain"
+            <img
+              src="/icon-app.svg?v=9"
+              alt="Logo Protocolos Digitais"
+              className="w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-[18px] object-contain"
               referrerPolicy="no-referrer"
             />
           </motion.div>
-          <motion.h1 
-            initial={{ y: 10, opacity: 0 }}
+
+          <motion.h1
+            initial={{ y: 8, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
-            transition={{ delay: 0.1 }}
-            className="text-2xl font-extrabold text-white tracking-tight"
+            transition={{ duration: 0.25, delay: 0.05 }}
+            className="text-[28px] sm:text-4xl font-extrabold text-white tracking-tight leading-tight"
           >
             Protocolos Digitais
           </motion.h1>
 
+          <motion.p
+            initial={{ y: 8, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ duration: 0.25, delay: 0.1 }}
+            className="mt-1.5 text-[11px] sm:text-xs font-medium text-blue-100/85 uppercase tracking-[0.18em]"
+          >
+            Guia clínico de consulta rápida
+          </motion.p>
+
           {canInstall ? (
             <motion.button
-              initial={{ opacity: 0, y: 10 }}
+              type="button"
+              initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.2, delay: 0.15 }}
               onClick={onInstall}
-              className="mt-6 bg-white text-[#00579D] px-6 py-2.5 rounded-2xl text-xs font-black uppercase shadow-2xl flex items-center gap-2 mx-auto active:scale-95 transition-transform cursor-pointer"
+              className="mt-6 min-h-[44px] bg-white hover:bg-blue-50 text-[#0B47B0] px-6 py-2.5 rounded-2xl text-xs font-bold uppercase tracking-wide shadow-lg flex items-center gap-2 active:scale-[0.98] transition-all cursor-pointer"
             >
               <Download className="w-4 h-4" />
               Instalar Aplicativo (Off-line)
             </motion.button>
           ) : isIOSNotInstalled ? (
             <motion.button
-              initial={{ opacity: 0, y: 10 }}
+              type="button"
+              initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.2, delay: 0.15 }}
               onClick={() => setShowIOSGuide(true)}
-              className="mt-6 bg-white/95 text-[#00579D] px-5 py-2.5 rounded-2xl text-xs font-black uppercase shadow-2xl flex items-center gap-2 mx-auto active:scale-95 transition-transform cursor-pointer"
+              className="mt-6 min-h-[44px] bg-white/95 hover:bg-white text-[#0B47B0] px-5 py-2.5 rounded-2xl text-xs font-bold uppercase tracking-wide shadow-lg flex items-center gap-2 active:scale-[0.98] transition-all cursor-pointer"
             >
               <Download className="w-4 h-4" />
               Salvar para Acesso Off-line
@@ -107,39 +141,63 @@ const Home: React.FC<HomeProps> = ({ onNavigate, canInstall, onInstall, onShowCo
         </div>
       </header>
 
-        {/* Grid de Botões */}
-        <main className="max-w-md mx-auto px-6 -mt-20 relative z-20 w-full">
-          <motion.div 
-            initial={{ y: 20, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ delay: 0.3 }}
-            className="grid grid-cols-2 gap-4 bg-white p-4 rounded-3xl shadow-lg border border-gray-100"
-          >
-          
+      {/* Conteúdo principal */}
+      <main className="max-w-2xl mx-auto px-4 sm:px-6 -mt-20 sm:-mt-[88px] relative z-20 w-full flex-1 flex flex-col">
+        {/* Dois cards principais lado a lado */}
+        <motion.div
+          initial={{ y: 14, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ duration: 0.25, delay: 0.15 }}
+          className="grid grid-cols-2 gap-3.5 sm:gap-6 md:gap-5 md:max-w-[540px] md:mx-auto w-full items-stretch"
+        >
           {/* Módulo Profilaxia */}
-          <button 
+          <button
+            type="button"
             onClick={() => onNavigate('prophylaxis')}
-            className="flex flex-col items-center justify-start p-2 rounded-xl hover:bg-blue-50 transition-colors group"
+            className="bg-white rounded-3xl px-3.5 py-5 sm:px-5 sm:py-6 shadow-[0_14px_34px_-14px_rgba(7,43,122,0.22)] hover:shadow-[0_20px_40px_-14px_rgba(7,43,122,0.28)] border border-slate-100/90 flex flex-col items-center justify-between text-center transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B47B0] focus-visible:ring-offset-2 group cursor-pointer"
           >
-            <div className="w-16 h-16 border-2 border-blue-600/80 rounded-2xl flex items-center justify-center transform transition-transform duration-200 group-hover:scale-105">
-              <ShieldAlert className="w-8 h-8 text-blue-600/80" />
+            <div className="flex flex-col items-center">
+              <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-gradient-to-br from-[#2B63C6] via-[#2785DC] to-[#4ED1C5] flex items-center justify-center shadow-[0_8px_18px_-8px_rgba(39,133,220,0.5)] transition-transform duration-200 group-hover:scale-105">
+                <ShieldAlert className="w-6 h-6 sm:w-7 sm:h-7 text-[#07255D] stroke-[2.1]" />
+              </div>
+              <p className="mt-3.5 text-[10px] sm:text-xs leading-snug uppercase tracking-wide">
+                <span className="block font-medium text-slate-600">
+                  Antibioticoprofilaxia
+                </span>
+                <span className="block font-extrabold text-slate-900 mt-0.5">
+                  Perioperatória
+                </span>
+              </p>
             </div>
-            <p className="h-14 flex items-center justify-center text-center text-[10px] font-bold text-gray-700 mt-2 leading-tight uppercase">
-              ANTIBIOTICOPROFILAXIA<br/>PERIOPERATÓRIA
-            </p>
+            <span className="mt-3.5 inline-flex items-center gap-1 text-[11px] sm:text-xs font-semibold text-slate-500 group-hover:text-[#0B47B0] transition-colors">
+              Acessar
+              <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+            </span>
           </button>
 
           {/* Módulo Renal */}
-          <button 
+          <button
+            type="button"
             onClick={() => onNavigate('renal')}
-            className="flex flex-col items-center justify-start p-2 rounded-xl hover:bg-green-50 transition-colors group"
+            className="bg-white rounded-3xl px-3.5 py-5 sm:px-5 sm:py-6 shadow-[0_14px_34px_-14px_rgba(7,43,122,0.22)] hover:shadow-[0_20px_40px_-14px_rgba(7,43,122,0.28)] border border-slate-100/90 flex flex-col items-center justify-between text-center transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B47B0] focus-visible:ring-offset-2 group cursor-pointer"
           >
-            <div className="w-16 h-16 border-2 border-green-600/80 rounded-2xl flex items-center justify-center transform transition-transform duration-200 group-hover:scale-105">
-              <Activity className="w-8 h-8 text-green-600/80" />
+            <div className="flex flex-col items-center">
+              <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-gradient-to-br from-[#35A5F2] via-[#3AC3DD] to-[#5AE0C7] flex items-center justify-center shadow-[0_8px_18px_-8px_rgba(58,195,221,0.5)] transition-transform duration-200 group-hover:scale-105">
+                <Activity className="w-6 h-6 sm:w-7 sm:h-7 text-[#07255D] stroke-[2.1]" />
+              </div>
+              <p className="mt-3.5 text-[10px] sm:text-xs leading-snug uppercase tracking-wide">
+                <span className="block font-medium text-slate-600">
+                  Guia Rápido para
+                </span>
+                <span className="block font-extrabold text-slate-900 mt-0.5">
+                  Ajuste de Antimicrobianos
+                </span>
+              </p>
             </div>
-            <p className="h-14 flex items-center justify-center text-center text-[10px] font-bold text-gray-700 mt-2 leading-tight uppercase">
-              Guia Rápido para<br/>ajuste de antimicrobianos
-            </p>
+            <span className="mt-3.5 inline-flex items-center gap-1 text-[11px] sm:text-xs font-semibold text-slate-500 group-hover:text-[#0B47B0] transition-colors">
+              Acessar
+              <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+            </span>
           </button>
         </motion.div>
 
@@ -166,7 +224,7 @@ const Home: React.FC<HomeProps> = ({ onNavigate, canInstall, onInstall, onShowCo
                 <button
                   type="button"
                   onClick={handleDismissIOSIconNotice}
-                  className="mt-3 px-4 py-2 bg-amber-900 hover:bg-amber-950 text-white rounded-xl text-[11px] font-bold transition-colors cursor-pointer"
+                  className="mt-3 min-h-[40px] px-4 py-2 bg-amber-900 hover:bg-amber-950 text-white rounded-xl text-[11px] font-bold transition-colors cursor-pointer"
                 >
                   Entendi, não mostrar novamente
                 </button>
@@ -174,7 +232,7 @@ const Home: React.FC<HomeProps> = ({ onNavigate, canInstall, onInstall, onShowCo
               <button
                 type="button"
                 onClick={handleDismissIOSIconNotice}
-                className="min-h-[40px] min-w-[40px] -mt-1 -mr-1 rounded-full flex items-center justify-center text-amber-800 hover:bg-amber-100 transition-colors cursor-pointer flex-shrink-0"
+                className="min-h-[44px] min-w-[44px] -mt-1 -mr-1 rounded-full flex items-center justify-center text-amber-800 hover:bg-amber-100 transition-colors cursor-pointer flex-shrink-0"
                 aria-label="Fechar aviso"
               >
                 <X className="w-4 h-4" />
@@ -183,42 +241,46 @@ const Home: React.FC<HomeProps> = ({ onNavigate, canInstall, onInstall, onShowCo
           </motion.div>
         )}
 
-        {/* Info Card - Interativo para acessar o Termo de Ciência */}
-        <motion.button 
+        {/* Card institucional e Termo de Ciência */}
+        <motion.button
+          type="button"
           onClick={onShowConsent}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.5 }}
-          className="mt-8 w-full bg-[#00579D]/5 hover:bg-[#00579D]/10 border border-[#00579D]/10 hover:border-[#00579D]/20 rounded-3xl p-6 flex items-start gap-4 text-left transition-all hover:scale-[1.01] active:scale-[0.99] group cursor-pointer"
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.25, delay: 0.22 }}
+          className="mt-6 sm:mt-8 w-full bg-[#EDF3FB] hover:bg-[#E4EDF8] border border-[#D4E2F4] rounded-3xl p-5 sm:p-7 flex items-start gap-3.5 sm:gap-4 text-left transition-all duration-200 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B47B0] focus-visible:ring-offset-2 group cursor-pointer"
         >
-          <Info className="w-5 h-5 text-[#00579D] flex-shrink-0 mt-0.5 group-hover:scale-110 transition-transform" />
-          <div className="flex-1">
-            <p className="text-[11px] text-[#00579D]/80 leading-relaxed font-medium">
+          <Info className="w-5 h-5 sm:w-6 sm:h-6 text-[#1860B8] flex-shrink-0 mt-0.5 transition-transform duration-200 group-hover:scale-105" />
+          <div className="flex-1 min-w-0">
+            <p className="text-xs sm:text-[13px] text-slate-800 leading-relaxed font-normal">
               Este aplicativo é uma ferramenta de consulta rápida para profissionais de saúde, baseado em diretrizes institucionais e bases de dados de referência. Uso exclusivo profissional.
             </p>
-            <p className="mt-2.5 text-[11px] text-[#00579D] font-semibold leading-relaxed">
+            <p className="mt-3 text-xs sm:text-[13px] text-slate-800 leading-relaxed font-normal">
               Este aplicativo integra um projeto de pesquisa aprovado pelo Comitê de Ética em Pesquisa (CEP), sob o Parecer Consubstanciado nº 8.843.864.
             </p>
-            <div className="mt-3 flex items-center justify-end">
-              <span className="text-[10px] text-[#00579D] font-black uppercase tracking-wider underline flex items-center gap-1 group-hover:text-[#004680] transition-colors">
+            <div className="mt-4 flex items-center justify-end">
+              <span className="text-[11px] sm:text-xs text-[#0B47B0] font-bold uppercase tracking-wider inline-flex items-center gap-1.5 group-hover:text-[#072B7A] transition-colors">
                 Ver Termo de Ciência
+                <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
               </span>
             </div>
           </div>
         </motion.button>
-        <p className="mt-4 text-center text-[10px] text-slate-400 font-medium">
-          Versão 1.0
+
+        <p className="mt-6 sm:mt-8 text-center text-xs text-slate-500 font-medium">
+          Versão 1.1
         </p>
       </main>
 
       {showIOSGuide && (
         <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
           <div className="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-100 space-y-4">
-            <div className="flex items-center justify-between">
-              <h3 className="text-sm font-black text-[#00579D] uppercase">Acesso Off-line no iPhone / iPad</h3>
+            <div className="flex items-center justify-between gap-2">
+              <h3 className="text-sm font-black text-[#0B47B0] uppercase">Acesso Off-line no iPhone / iPad</h3>
               <button
+                type="button"
                 onClick={() => setShowIOSGuide(false)}
-                className="p-1.5 rounded-full bg-slate-100 text-slate-500 hover:bg-slate-200 cursor-pointer"
+                className="min-h-[40px] min-w-[40px] flex items-center justify-center rounded-full bg-slate-100 text-slate-500 hover:bg-slate-200 cursor-pointer"
                 aria-label="Fechar"
               >
                 <X className="w-4 h-4" />
@@ -226,7 +288,7 @@ const Home: React.FC<HomeProps> = ({ onNavigate, canInstall, onInstall, onShowCo
             </div>
             <ol className="text-xs text-slate-600 space-y-2.5 list-decimal pl-4 leading-relaxed">
               <li>
-                Toque no botão <span className="inline-flex items-center gap-1 font-bold text-slate-800"><Share className="w-3.5 h-3.5 text-[#00579D]" /> Compartilhar</span> na barra do Safari.
+                Toque no botão <span className="inline-flex items-center gap-1 font-bold text-slate-800"><Share className="w-3.5 h-3.5 text-[#0B47B0]" /> Compartilhar</span> na barra do Safari.
               </li>
               <li>
                 Role as opções e selecione <span className="font-bold text-slate-800">Adicionar à Tela de Início</span>.
@@ -236,8 +298,9 @@ const Home: React.FC<HomeProps> = ({ onNavigate, canInstall, onInstall, onShowCo
               </li>
             </ol>
             <button
+              type="button"
               onClick={() => setShowIOSGuide(false)}
-              className="w-full py-2.5 bg-[#00579D] text-white rounded-2xl text-xs font-bold uppercase tracking-wider cursor-pointer"
+              className="w-full min-h-[44px] py-2.5 bg-[#0B47B0] hover:bg-[#072B7A] text-white rounded-2xl text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
             >
               Entendi
             </button>

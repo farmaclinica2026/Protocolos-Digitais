@@ -94,10 +94,12 @@ const DoseItem = ({ label, value, isHighlighted, weight }: { label: string, valu
       };
 
       const baseResult = maxDose ? `${formatNum(minDose)} - ${formatNum(maxDose)}` : formatNum(minDose);
-      const result = isPerDay ? `${baseResult} / dia` : baseResult;
-      return { original: isPerDay ? `${match[0]}/dia` : match[0], calculated: result };
+      const result = isPerDay ? `${baseResult}/dia` : baseResult;
+      return { original: isPerDay ? `${match[0]}/dia` : match[0], calculated: result, isPerDay };
     });
   }, [value, weight]);
+
+  const hasPerDayDose = calculatedDoses?.some(d => d.isPerDay) ?? false;
 
   return (
     <div className={`space-y-1 p-3 rounded-lg transition-all ${isHighlighted ? 'bg-green-100 ring-2 ring-green-500' : 'bg-slate-50'}`}>
@@ -105,13 +107,20 @@ const DoseItem = ({ label, value, isHighlighted, weight }: { label: string, valu
       <p className={`text-sm font-medium whitespace-pre-line ${isHighlighted ? 'text-green-900 font-bold' : 'text-gray-800'}`}>{value}</p>
       {calculatedDoses && calculatedDoses.length > 0 && (
         <div className="mt-2 pt-2 border-t border-gray-200/50">
-          <p className="text-[10px] font-black text-green-700 uppercase mb-1">Dose Calculada ({weight}kg):</p>
+          <p className="text-[10px] font-black text-green-700 uppercase mb-1">
+            Dose Calculada ({weight}kg){hasPerDayDose ? ' — Total Diário' : ''}:
+          </p>
           {calculatedDoses.map((d, idx) => (
-            <div key={idx} className="flex items-center gap-2">
+            <div key={idx} className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
               <span className="text-[10px] text-gray-400 font-medium">{d.original}:</span>
               <span className="text-sm font-black text-green-600 tabular-nums">{d.calculated}</span>
             </div>
           ))}
+          {hasPerDayDose && (
+            <p className="text-[10px] text-green-800 font-medium mt-1">
+              Valor total diário — dividir conforme o intervalo indicado.
+            </p>
+          )}
         </div>
       )}
     </div>

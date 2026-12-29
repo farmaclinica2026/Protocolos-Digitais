@@ -984,7 +984,7 @@ export const categoryNotes: Record<string, string> = {
   'Gastrointestinal': '*Preparo intestinal mecânico: Neomicina 1g + Metronidazol 1g via oral as 13,14 e 23h do dia anterior\n\n***Alto risco:\n• colangiografia intra-operatória\n• vazamento bile\n• colecistite aguda\n• icterícia\n• gravidez\n• conversão para cirurgia aberta',
   'Neurológica': 'Obs: Se paciente internado há mais de 5 dias realizar como antibiótico profilático Teicoplanina 6mg/Kg/dia.',
   'Ortopédica': 'Obs.: Se paciente internado há mais de 5 dias realizar como antibiótico profilático Teicoplanina 6mg/kg/dia.',
-  'Plástica': 'Obs.: * trauma abdominal com contaminação de cavidade com fezes, lavagem cavidade mais eficaz que manutenção de antibioticoterapia.',
+  'Traumas': 'Obs.: No trauma abdominal com contaminação de cavidade com fezes, a lavagem da cavidade é mais eficaz que a manutenção de antibioticoterapia.',
   'Vascular': 'Obs.: Se paciente internado há mais de 5 dias realizar como antibiótico profilático Teicoplanina 6mg/Kg/dia.'
 };
 

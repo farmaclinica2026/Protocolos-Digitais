@@ -54,6 +54,28 @@
 
   window.addEventListener("load", async () => {
     try {
+      // Em ambientes de pré-visualização com proxy de autenticação, /sw.js pode responder com redirect
+      // (o que os navegadores bloqueiam para Service Workers). Verificamos antes de registrar.
+      try {
+        const check = await fetch("/sw.js", {
+          method: "HEAD",
+          cache: "no-store",
+          credentials: "same-origin",
+          redirect: "manual"
+        });
+        const contentType = (check.headers.get("content-type") || "").toLowerCase();
+        if (
+          check.type === "opaqueredirect" ||
+          check.redirected ||
+          !check.ok ||
+          (contentType && !contentType.includes("javascript"))
+        ) {
+          return;
+        }
+      } catch {
+        // Em caso de falha na pré-checagem (ex.: offline), tenta o registro padrão.
+      }
+
       const registro = await navigator.serviceWorker.register("/sw.js", {
         updateViaCache: "none"
       });
@@ -107,6 +129,10 @@
         }
       });
     } catch (erro) {
+      const msg = erro && typeof erro.message === "string" ? erro.message : "";
+      if (msg.includes("behind a redirect")) {
+        return;
+      }
       console.error("Erro ao registrar o Service Worker:", erro);
     }
   });

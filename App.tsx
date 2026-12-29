@@ -238,7 +238,7 @@ const App: React.FC = () => {
                 Ver Termo de Ciência
               </p>
               <p className="text-[10px] text-slate-400 font-medium">
-                Versão 1.0
+                Versão 1.1
               </p>
             </motion.button>
           </motion.div>
