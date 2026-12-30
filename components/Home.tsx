@@ -47,36 +47,65 @@ const Home: React.FC<HomeProps> = ({ onNavigate, canInstall, onInstall, onShowCo
 
   return (
     <div className="flex flex-col min-h-screen bg-[#F5F8FC] pb-12">
-      {/* Cabeçalho azul clínico com gradiente direcional */}
-      <header className="relative overflow-hidden bg-gradient-to-br from-[#072B7A] via-[#0B47B0] to-[#0E63D9] pt-12 sm:pt-14 pb-28 sm:pb-32 px-6">
+      {/* Cabeçalho azul clínico mais claro com gradiente e efeito discreto */}
+      <header className="relative overflow-hidden bg-gradient-to-br from-[#134BA3] via-[#1B67C9] to-[#2785E3] pt-12 sm:pt-14 pb-28 sm:pb-32 px-6">
+        {/* Textura pontilhada muito discreta para profundidade */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-[0.16] bg-[radial-gradient(#ffffff_1px,transparent_1px)] bg-[length:22px_22px] [mask-image:radial-gradient(ellipse_85%_80%_at_50%_35%,#000_25%,transparent_100%)] [-webkit-mask-image:radial-gradient(ellipse_85%_80%_at_50%_35%,#000_25%,transparent_100%)]"
+        />
+
+        {/* Anéis suaves e estáticos/respirando discretamente atrás do cabeçalho */}
         <motion.div
           aria-hidden="true"
           animate={
             shouldReduceMotion
               ? undefined
-              : { x: [0, -28, 0], y: [0, 22, 0], scale: [1, 1.12, 1], opacity: [0.14, 0.22, 0.14] }
+              : { scale: [1, 1.06, 1], opacity: [0.1, 0.18, 0.1] }
+          }
+          transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut' }}
+          className="pointer-events-none absolute -top-28 left-1/2 -translate-x-1/2 w-[520px] h-[520px] rounded-full border border-white/40 will-change-transform"
+        />
+        <motion.div
+          aria-hidden="true"
+          animate={
+            shouldReduceMotion
+              ? undefined
+              : { scale: [1.04, 0.98, 1.04], opacity: [0.06, 0.12, 0.06] }
+          }
+          transition={{ duration: 16, repeat: Infinity, ease: 'easeInOut', delay: 1.5 }}
+          className="pointer-events-none absolute -top-44 left-1/2 -translate-x-1/2 w-[680px] h-[680px] rounded-full border border-white/30 will-change-transform"
+        />
+
+        {/* Brilhos de luz ambiente suaves */}
+        <motion.div
+          aria-hidden="true"
+          animate={
+            shouldReduceMotion
+              ? undefined
+              : { x: [0, -28, 0], y: [0, 22, 0], scale: [1, 1.12, 1], opacity: [0.18, 0.28, 0.18] }
           }
           transition={{ duration: 14, repeat: Infinity, ease: 'easeInOut' }}
-          className="pointer-events-none absolute -top-24 -right-24 w-80 h-80 rounded-full bg-[#38BDF8] blur-3xl will-change-transform"
+          className="pointer-events-none absolute -top-24 -right-24 w-80 h-80 rounded-full bg-[#7DD3FC] blur-3xl will-change-transform"
         />
         <motion.div
           aria-hidden="true"
           animate={
             shouldReduceMotion
               ? undefined
-              : { x: [0, 32, 0], y: [0, -20, 0], scale: [1, 1.1, 1], opacity: [0.35, 0.5, 0.35] }
+              : { x: [0, 30, 0], y: [0, -18, 0], scale: [1, 1.08, 1], opacity: [0.22, 0.34, 0.22] }
           }
           transition={{ duration: 18, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
-          className="pointer-events-none absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-[#041B52] blur-3xl will-change-transform"
+          className="pointer-events-none absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-[#0E4FA8] blur-3xl will-change-transform"
         />
         <motion.div
           aria-hidden="true"
           animate={
             shouldReduceMotion
               ? undefined
-              : { x: ['-30%', '30%'], opacity: [0.04, 0.1, 0.04] }
+              : { x: ['-35%', '35%'], opacity: [0.05, 0.12, 0.05] }
           }
-          transition={{ duration: 16, repeat: Infinity, repeatType: 'reverse', ease: 'easeInOut' }}
+          transition={{ duration: 15, repeat: Infinity, repeatType: 'reverse', ease: 'easeInOut' }}
           className="pointer-events-none absolute inset-y-0 left-1/4 w-1/2 bg-gradient-to-r from-transparent via-white to-transparent blur-2xl -skew-x-12 will-change-transform"
         />
 
@@ -90,7 +119,7 @@ const Home: React.FC<HomeProps> = ({ onNavigate, canInstall, onInstall, onShowCo
             <img
               src="/icon-app.svg?v=9"
               alt="Logo Protocolos Digitais"
-              className="w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-[18px] object-contain shadow-[0_12px_28px_rgba(3,20,64,0.32)]"
+              className="w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-[18px] object-contain shadow-[0_12px_28px_rgba(11,55,130,0.28)]"
               referrerPolicy="no-referrer"
             />
           </motion.div>
@@ -108,7 +137,7 @@ const Home: React.FC<HomeProps> = ({ onNavigate, canInstall, onInstall, onShowCo
             initial={{ y: 8, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.25, delay: 0.1 }}
-            className="mt-1.5 text-[11px] sm:text-xs font-medium text-blue-100/85 uppercase tracking-[0.18em]"
+            className="mt-1.5 text-[11px] sm:text-xs font-medium text-blue-50/95 uppercase tracking-[0.18em]"
           >
             Guia clínico de consulta rápida
           </motion.p>
