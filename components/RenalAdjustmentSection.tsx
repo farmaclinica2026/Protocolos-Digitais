@@ -237,9 +237,7 @@ const RenalAdjustmentSection: React.FC<RenalAdjustmentSectionProps> = ({ onBack 
     <div className="animate-in fade-in slide-in-from-bottom-4 duration-300">
       <div className="flex items-center justify-between mb-8">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 bg-white rounded-xl flex items-center justify-center shadow-sm border border-green-100 p-1">
-            <img src="/icon-app.svg?v=9" alt="Logo" className="w-full h-full object-contain" referrerPolicy="no-referrer" />
-          </div>
+          <img src="/icon-app.svg?v=9" alt="Logo" className="w-10 h-10 rounded-xl object-contain flex-shrink-0" referrerPolicy="no-referrer" />
           <div>
             <h2 className="text-sm font-bold text-green-700 uppercase leading-tight">Guia Rápido para ajuste de antimicrobianos</h2>
             <p className="text-[10px] text-gray-400 font-medium uppercase">Correção de Doses</p>

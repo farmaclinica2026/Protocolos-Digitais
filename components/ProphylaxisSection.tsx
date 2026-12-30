@@ -49,9 +49,7 @@ const ProphylaxisSection: React.FC<ProphylaxisSectionProps> = ({ onBack }) => {
       {/* Header com Referência Técnica Sutil */}
       <div className="flex items-start justify-between mb-6 gap-2">
         <div className="flex items-center gap-3 flex-1 min-w-0">
-          <div className="w-10 h-10 bg-white rounded-xl flex items-center justify-center shadow-sm border border-blue-100 flex-shrink-0 p-1">
-            <img src="/icon-app.svg?v=9" alt="Logo" className="w-full h-full object-contain" referrerPolicy="no-referrer" />
-          </div>
+          <img src="/icon-app.svg?v=9" alt="Logo" className="w-10 h-10 rounded-xl object-contain flex-shrink-0" referrerPolicy="no-referrer" />
           <div className="flex flex-col min-w-0">
             <h2 className="text-sm font-black text-blue-800 uppercase leading-tight">ANTIBIOTICOPROFILAXIA PERIOPERATÓRIA</h2>
             <div className="mt-1.5 flex flex-col">
