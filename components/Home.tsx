@@ -85,12 +85,12 @@ const Home: React.FC<HomeProps> = ({ onNavigate, canInstall, onInstall, onShowCo
             initial={{ y: -12, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.25 }}
-            className="p-2 rounded-[26px] bg-white/15 border border-white/25 backdrop-blur-sm shadow-[0_14px_30px_rgba(3,20,64,0.35)] mb-5"
+            className="mb-5"
           >
             <img
               src="/icon-app.svg?v=9"
               alt="Logo Protocolos Digitais"
-              className="w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-[18px] object-contain"
+              className="w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-[18px] object-contain shadow-[0_12px_28px_rgba(3,20,64,0.32)]"
               referrerPolicy="no-referrer"
             />
           </motion.div>
