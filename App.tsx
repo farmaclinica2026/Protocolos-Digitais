@@ -7,6 +7,7 @@ import Home from './components/Home';
 import ProphylaxisSection from './components/ProphylaxisSection';
 import RenalAdjustmentSection from './components/RenalAdjustmentSection';
 import ConsentModal from './components/ConsentModal';
+import NewYearFireworks from './components/NewYearFireworks';
 
 const getInitialViewFromHash = (): AppView => {
   if (typeof window === 'undefined') return 'home';
@@ -28,6 +29,7 @@ const App: React.FC = () => {
     }
   });
   const [showConsentReview, setShowConsentReview] = useState<boolean>(false);
+  const [showFireworks, setShowFireworks] = useState<boolean>(true);
   const [isOnline, setIsOnline] = useState<boolean>(() =>
     typeof navigator !== 'undefined' ? navigator.onLine : true
   );
@@ -173,6 +175,9 @@ const App: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-slate-50">
+      {consentAccepted && showFireworks && (
+        <NewYearFireworks onComplete={() => setShowFireworks(false)} />
+      )}
       {!isOnline && (
         <div
           role="status"
